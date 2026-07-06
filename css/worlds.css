@@ -1,0 +1,249 @@
+/* =========================================================================
+   MUNDOS — la piel que muda por completo. Cada mundo nace del dominio real
+   del proyecto. El armazón (grafito) queda fijo; aquí cambian base, tinta,
+   acento, textura, tipografía, radio y luz.
+   ========================================================================= */
+
+/* ---- Layout compartido de un mundo (estructura constante, piel variable) ---- */
+.world{
+  position:absolute; inset:0;
+  background:var(--base);
+  background-image:var(--texture,none);
+  color:var(--ink);
+  font-family:var(--f-body);
+}
+.world.is-incoming{ z-index:5; }        /* entra recortado sobre el saliente */
+
+/* luz propia del mundo: un velo sutil anclado al mundo (no al scroll, no al chrome) */
+.world::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:var(--light,none);
+}
+.world__scroll{
+  position:relative; z-index:1; height:100%; overflow-y:auto; overflow-x:hidden;
+  padding:clamp(26px,5vw,68px) clamp(22px,6vw,88px) 96px;
+}
+.world__inner{ position:relative; z-index:1; max-width:1060px; }
+
+.world__note{
+  margin:12px 0 0; font-family:var(--f-data); font-size:11px; letter-spacing:.03em;
+  color:var(--ink-soft); opacity:.85;
+}
+
+/* ---- Cabecera del mundo ---- */
+.world__head{ max-width:760px; }
+.world__index{
+  font-family:var(--f-data); font-size:12px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-soft); margin:0 0 clamp(14px,3vw,26px);
+  font-variant-numeric:tabular-nums;
+}
+.world__title{
+  font-family:var(--f-display);
+  font-size:clamp(2.6rem,7vw,5rem); line-height:.98; margin:0;
+  font-weight:800; letter-spacing:-.02em; text-wrap:balance; color:var(--ink);
+}
+.world__tag{
+  font-family:var(--f-body);
+  font-size:clamp(1.05rem,2.2vw,1.4rem); line-height:1.4; margin:18px 0 0;
+  max-width:44ch; color:var(--ink-soft); text-wrap:pretty;
+}
+.world__reads{ display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+.read{
+  display:inline-flex; align-items:center; gap:7px;
+  font-family:var(--f-data); font-size:11px; letter-spacing:.05em;
+  padding:6px 11px; border:.5px solid var(--rule); border-radius:var(--radius-sm,3px);
+  color:var(--ink-soft); background:var(--base-2); font-variant-numeric:tabular-nums;
+}
+.read b{ color:var(--ink); font-weight:500; }
+.read__dot{ width:6px; height:6px; border-radius:50%; }
+.read__dot--live{ background:#2f9e63; box-shadow:0 0 6px #2f9e6388; }
+.read__dot--ship{ background:var(--accent); }
+.read--link{ text-decoration:none; transition:border-color .18s var(--ease); }
+.read--link:hover{ border-color:var(--accent); color:var(--ink); }
+
+/* ---- Cuerpo: alterna según data-mode del mundo ---- */
+.world__body{ margin-top:clamp(30px,5vw,52px); }
+.world[data-mode="funciona"] .only-build{ display:none; }
+.world[data-mode="construido"] .only-run{ display:none; }
+
+.world__lede{
+  font-family:var(--f-body); font-size:clamp(1rem,1.5vw,1.12rem); line-height:1.6;
+  max-width:60ch; color:var(--ink);
+}
+.world__lede p{ margin:0 0 1em; }
+.world__lede strong{ color:var(--accent); font-weight:600; }
+
+.world__section-label{
+  font-family:var(--f-data); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-soft); margin:clamp(30px,5vw,48px) 0 16px; display:flex; align-items:center; gap:12px;
+}
+.world__section-label::after{ content:""; flex:1; height:.5px; background:var(--rule); }
+
+/* ---- Panel "Cómo está construido" (registro técnico) ---- */
+.build-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1px; background:var(--rule); border:.5px solid var(--rule); border-radius:var(--radius-sm,3px); overflow:hidden; }
+.build-cell{ background:var(--base-2); padding:16px 18px; }
+.build-cell h4{ margin:0 0 8px; font-family:var(--f-data); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); font-weight:500; }
+.build-cell p{ margin:0; font-size:13.5px; line-height:1.55; color:var(--ink); }
+.build-cell code{ font-family:var(--f-data); font-size:12px; }
+.stack-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.stack-tag{ font-family:var(--f-data); font-size:11px; padding:5px 9px; border:.5px solid var(--rule); border-radius:var(--radius-sm,3px); color:var(--ink-soft); }
+.metric-row{ display:flex; flex-wrap:wrap; gap:clamp(20px,5vw,44px); margin:24px 0 8px; }
+.metric{ }
+.metric__val{ font-family:var(--f-data); font-size:clamp(1.8rem,4vw,2.6rem); font-weight:700; color:var(--accent); line-height:1; font-variant-numeric:tabular-nums; }
+.metric__label{ font-family:var(--f-data); font-size:11px; letter-spacing:.06em; color:var(--ink-soft); margin-top:8px; text-transform:uppercase; }
+
+/* ---- CTA de WhatsApp, integrado a la estética del mundo ---- */
+.world__cta{
+  display:inline-flex; align-items:center; gap:10px; margin-top:clamp(26px,4vw,40px);
+  font-family:var(--f-body); font-weight:600; font-size:15px;
+  padding:14px 22px; border-radius:var(--radius-sm,3px);
+  background:var(--accent); color:var(--base);
+  transition:transform .16s var(--ease), filter .16s var(--ease); text-wrap:balance;
+}
+.world__cta:hover{ transform:translateY(-1px); filter:brightness(1.06); }
+.world__cta small{ display:block; font-weight:400; font-size:11.5px; opacity:.82; margin-top:2px; }
+.world__cta svg{ width:19px; height:19px; flex:none; }
+
+.world__links{ display:flex; flex-wrap:wrap; gap:18px; margin-top:22px; align-items:center; }
+.world__link{ font-family:var(--f-data); font-size:12.5px; letter-spacing:.03em; color:var(--ink-soft); border-bottom:.5px solid var(--rule); padding-bottom:2px; transition:color .18s var(--ease), border-color .18s var(--ease); }
+.world__link:hover{ color:var(--accent); border-color:var(--accent); }
+
+/* =========================================================================
+   PALETAS POR MUNDO
+   ========================================================================= */
+
+/* 01 · Contáfacil — papel de auditoría / libro mayor -------------------- */
+.world[data-world="contafacil"]{
+  --base:#F4F2E9; --base-2:#FBFAF4; --ink:#221F17; --ink-soft:#6A6552;
+  --accent:#A62B1E; --accent-2:#0E6B5C; --rule:#C8C6B4; --field:#FFFFFF;
+  --f-display:'Newsreader',Georgia,serif; --f-body:'Newsreader',Georgia,serif; --f-data:'JetBrains Mono',monospace;
+  --radius-sm:2px;
+  --texture:
+    repeating-linear-gradient(90deg, transparent 0 96px, rgba(200,198,180,.5) 96px 96.5px),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(200,198,180,.32) 31px 31.5px);
+  --light:radial-gradient(120% 80% at 80% -10%, rgba(255,255,255,.55), transparent 60%);
+}
+.world[data-world="contafacil"] .world__title{ font-weight:600; letter-spacing:-.01em; }
+
+/* 02 · FiaoYa — la libreta del colmado --------------------------------- */
+.world[data-world="fiaoya"]{
+  --base:#ECE3CE; --base-2:#F4EEDD; --ink:#22314C; --ink-soft:#5C6478;
+  --accent:#22314C; --accent-2:#B0472F; --rule:#C9BE9E; --field:#FBF7EC;
+  --f-display:'Bricolage Grotesque',system-ui,sans-serif; --f-body:'Bricolage Grotesque',system-ui,sans-serif; --f-data:'JetBrains Mono',monospace;
+  --f-sign:'Caveat',cursive; --radius-sm:3px;
+  --texture:
+    repeating-linear-gradient(0deg, transparent 0 33px, rgba(134,175,192,.45) 33px 34px),
+    linear-gradient(90deg, transparent 46px, rgba(176,71,47,.5) 46px 47px, transparent 47px);
+  --light:radial-gradient(130% 90% at 15% -5%, rgba(255,250,235,.5), transparent 55%);
+}
+
+/* 03 · ¿Cuánto Me Toca? — recibo térmico de nómina --------------------- */
+.world[data-world="prestaciones"]{
+  --base:#EFEBE1; --base-2:#F8F5EE; --ink:#2A2620; --ink-soft:#726B5C;
+  --accent:#1F5673; --accent-2:#9A6A1E; --rule:#CFC8B7; --field:#FFFFFF;
+  --f-display:'Cabinet Grotesk',sans-serif; --f-body:'Cabinet Grotesk',sans-serif; --f-data:'JetBrains Mono',monospace;
+  --radius-sm:2px;
+  --texture:repeating-linear-gradient(0deg, transparent 0 3px, rgba(42,38,32,.02) 3px 4px);
+  --light:radial-gradient(120% 70% at 78% -8%, rgba(255,255,255,.5), transparent 58%);
+}
+
+/* 04 · Aprueba RD — señalización vial ---------------------------------- */
+.world[data-world="aprueba"]{
+  --base:#C9C6BC; --base-2:#D6D3C9; --ink:#1B1E1B; --ink-soft:#4E5450;
+  --accent:#1E6B4F; --accent-2:#E8A23D; --rule:#A7A79A; --field:#EDEBE3;
+  --f-display:'Overpass',sans-serif; --f-body:'Overpass',sans-serif; --f-data:'JetBrains Mono',monospace;
+  --radius-sm:5px;
+  --texture:radial-gradient(rgba(27,30,27,.05) 1px, transparent 1.4px);
+  background-size:auto,4px 4px;
+  --light:radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.4), transparent 55%);
+}
+.world[data-world="aprueba"]{ background-size:4px 4px; }
+
+/* 05 · CumpleFactura — documento fiscal e-CF --------------------------- */
+.world[data-world="cumplefactura"]{
+  --base:#EEF1F4; --base-2:#FBFCFD; --ink:#1B2733; --ink-soft:#5B6B7A;
+  --accent:#14507A; --accent-2:#1B2733; --rule:#C6D0D9; --field:#FFFFFF;
+  --f-display:'Overpass',sans-serif; --f-body:'Overpass',sans-serif; --f-data:'JetBrains Mono',monospace;
+  --radius-sm:3px;
+  --texture:none;
+  --light:radial-gradient(110% 70% at 85% -8%, rgba(255,255,255,.7), transparent 60%);
+}
+
+/* 06 · DELCA — sala de control cartográfica ---------------------------- */
+.world[data-world="delca"]{
+  --base:#14202B; --base-2:#1B2C3A; --ink:#DCE8EE; --ink-soft:#7F98A6;
+  --accent:#E8A23D; --accent-2:#5FD0C4; --rule:rgba(220,232,238,.14); --field:#0E1922;
+  --f-display:'Cabinet Grotesk',sans-serif; --f-body:'Cabinet Grotesk',sans-serif; --f-data:'JetBrains Mono',monospace;
+  --radius-sm:2px;
+  --texture:
+    linear-gradient(rgba(95,208,196,.05) .5px, transparent .5px),
+    linear-gradient(90deg, rgba(95,208,196,.05) .5px, transparent .5px);
+  background-size:34px 34px,34px 34px;
+  --light:radial-gradient(90% 60% at 70% 0%, rgba(232,162,61,.08), transparent 60%);
+}
+
+/* 07 · Banca Simón — núcleo bancario ----------------------------------- */
+.world[data-world="banca"]{
+  --base:#101826; --base-2:#182234; --ink:#E4EAF2; --ink-soft:#8695AC;
+  --accent:#57C99A; --accent-2:#6EA8FF; --rule:rgba(228,234,242,.13); --field:#0C121C;
+  --f-display:'Cabinet Grotesk',sans-serif; --f-body:'Cabinet Grotesk',sans-serif; --f-data:'JetBrains Mono',monospace;
+  --radius-sm:3px;
+  --texture:none;
+  --light:radial-gradient(80% 55% at 78% -5%, rgba(87,201,154,.08), transparent 60%);
+}
+
+/* 08 · UAO — sistema clínico ------------------------------------------- */
+.world[data-world="uao"]{
+  --base:#EDF2F1; --base-2:#FAFCFB; --ink:#16302E; --ink-soft:#5A736F;
+  --accent:#0E7C6B; --accent-2:#2C6E9B; --rule:#C5D6D2; --field:#FFFFFF;
+  --f-display:'Cabinet Grotesk',sans-serif; --f-body:'Cabinet Grotesk',sans-serif; --f-data:'JetBrains Mono',monospace;
+  --radius-sm:6px;
+  --texture:none;
+  --light:radial-gradient(110% 70% at 82% -8%, rgba(255,255,255,.6), transparent 62%);
+}
+
+/* 09 · hilo — terminal real -------------------------------------------- */
+.world[data-world="hilo"]{
+  --base:#0C0C0E; --base-2:#151518; --ink:#E9E6DF; --ink-soft:#8A867C;
+  --accent:#C9E36B; --accent-2:#E8A23D; --rule:rgba(233,230,223,.14); --field:#0A0A0C;
+  --f-display:'JetBrains Mono',monospace; --f-body:'JetBrains Mono',monospace; --f-data:'JetBrains Mono',monospace;
+  --radius-sm:3px;
+  --texture:none;
+  --light:none;
+}
+.world[data-world="hilo"] .world__title{ letter-spacing:0; }
+
+/* 10 · Chess Live — tablero + evaluación ------------------------------- */
+.world[data-world="chess"]{
+  --base:#1D2026; --base-2:#262A32; --ink:#E7E4DD; --ink-soft:#8D8B84;
+  --accent:#C9A24A; --accent-2:#7FA650; --rule:rgba(231,228,221,.14); --field:#15171B;
+  --f-display:'Cabinet Grotesk',sans-serif; --f-body:'Cabinet Grotesk',sans-serif; --f-data:'JetBrains Mono',monospace;
+  --radius-sm:3px;
+  --texture:none;
+  --light:none;
+}
+
+/* 00 · Sobre José — hoja de instrumento -------------------------------- */
+.world[data-world="about"]{
+  --base:#181410; --base-2:#211C16; --ink:#EDE7DC; --ink-soft:#9A9083;
+  --accent:#37c9d6; --accent-2:#e9b64a; --rule:rgba(237,231,220,.16); --field:#120F0B;
+  --f-display:'Cabinet Grotesk',sans-serif; --f-body:'Cabinet Grotesk',sans-serif; --f-data:'JetBrains Mono',monospace;
+  --radius-sm:3px;
+  --texture:none;
+  --light:radial-gradient(70% 50% at 82% -5%, rgba(55,201,214,.07), transparent 62%);
+}
+
+/* 11 · e-CF, explicado — papel + azul oficial DGII ---------------------- */
+.world[data-world="ecf"]{
+  --base:#EEF0F4; --base-2:#F8FAFC; --ink:#0B1F3A; --ink-soft:#5A6B85;
+  --accent:#C6122E; --accent-2:#14507A; --rule:#CFD6E0; --field:#FFFFFF;
+  --f-display:'Cabinet Grotesk',sans-serif; --f-body:'Cabinet Grotesk',sans-serif; --f-data:'JetBrains Mono',monospace;
+  --radius-sm:4px; --texture:none;
+  --light:radial-gradient(110% 70% at 85% -8%, rgba(20,80,122,.09), transparent 60%);
+}
+
+/* ---- Ajuste responsive de los mundos ---- */
+@media (max-width:860px){
+  .world{ position:relative; inset:auto; }
+  .world__scroll{ height:auto; overflow:visible; padding:26px 20px 72px; }
+}
